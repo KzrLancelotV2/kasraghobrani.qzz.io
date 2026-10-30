@@ -1,12 +1,13 @@
 (() => {
   const zh = {
+    "Test-Time Adaptation": "测试时自适应", "Distribution Shift": "分布偏移", "Computer Vision": "计算机视觉",
     "My main interests are AI4Life and AI4Science, with research experience in computational biology, deep learning, and network science.": "我的主要兴趣是 AI4Life 和 AI4Science，研究经历涉及计算生物学、深度学习和网络科学。",
     "BISON: Cross-Dataset Learning for Unseen-Compound Perturbation Prediction": "BISON：用于未见化合物扰动预测的跨数据集学习",
     "Co-developed BISON, a cross-dataset learning framework for predicting transcriptional responses to unseen compounds, during an in-person internship under Prof. Stan Z. Li. Co-first author of the resulting paper, submitted to ICLR; preprint, 2026.": "在 Stan Z. Li 教授指导下的线下科研实习期间，参与开发了 BISON——一个用于预测细胞对未见化合物的转录响应的跨数据集学习框架。作为共同第一作者，相关论文已投稿至 ICLR，预印本发表于 2026 年。",
     "Chemical Perturbation Prediction": "化学扰动预测",
     "Drug Discovery": "药物发现",
     "Read the BISON preprint on arXiv ↗": "在 arXiv 阅读 BISON 预印本 ↗",
-    "Research under Dr. Ahmad Kalhor on efficient training methods for deep learning models, including vision transformers, and machine learning methods for graph-structured data and complex networks. Research interests include graph representation learning, computer vision, and optimization.": "在 Ahmad Kalhor 博士指导下，研究包括视觉 Transformer 在内的深度学习模型的高效训练方法，以及面向图结构数据和复杂网络的机器学习方法。研究兴趣包括图表征学习、计算机视觉与优化。",
+    "Developing CCN under Dr. Ahmad Kalhor for test-time adaptation of image classifiers. The method accounts for changes in the class mix of incoming batches when correcting normalization statistics, helping distinguish these changes from image corruption. Network weights stay frozen, with no target labels or gradient updates required at inference. Evaluation covers corrupted-image benchmarks with different test-stream compositions.": "在 Ahmad Kalhor 博士指导下，开发用于图像分类器测试时自适应的 CCN 方法。该方法在校正归一化统计量时考虑输入批次中类别比例的变化，以帮助区分类别组成变化与图像退化的影响。网络权重保持冻结，推理时无需目标数据标签或梯度更新。评估涵盖不同测试数据流类别组成下的图像退化基准。",
     "Locating Debunkers for Rumor Mitigation in Directed Networks": "有向网络中用于抑制谣言传播的辟谣者定位",
     "Research under Prof. Tao Zhou on mitigating rumor propagation in directed social networks. First author of a paper introducing the Hybrid Marginal Influence (HMI) framework, in preparation for submission to Physical Review E.": "在 Tao Zhou 教授指导下，研究有向社交网络中的谣言传播抑制。作为第一作者，撰写了提出混合边际影响力（HMI）框架的论文，目前正准备投稿至 Physical Review E。",
     "Westlake University · Jul 13 – Sep 16, 2026": "西湖大学 · 2026年7月13日–9月16日",
@@ -29,7 +30,7 @@
     "Research projects": "研究项目", "Research experience": "科研经历",
     "Papers on Google Scholar ↗": "在谷歌学术查看论文 ↗", "Code on GitHub ↗": "在 GitHub 查看代码 ↗",
     "AI for life sciences": "面向生命科学的人工智能",
-    "Graph learning and efficient deep learning": "图学习与高效深度学习",
+    "CCN: Class-Composition-Corrected Normalization": "CCN：类别组成校正归一化",
     "Mitigating rumor propagation": "谣言传播抑制",
     "Research on AI virtual cell models, gene regulatory network inference, perturbation response prediction, and active learning for experimental design.": "研究 AI 虚拟细胞模型、基因调控网络推断、扰动响应预测，以及用于实验设计的主动学习。",
     "Research on machine learning, graph-structured data, optimization, and efficient training methods for deep learning models, including vision transformers.": "研究机器学习、图结构数据、优化方法，以及包括视觉 Transformer 在内的深度学习模型的高效训练方法。",
