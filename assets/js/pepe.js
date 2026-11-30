@@ -161,6 +161,32 @@
       "“人天生就渴望求知。”——亚里士多德《形而上学》第一卷第一章"
     ]
   ],
+  "personal-projects": [
+    [
+      "I asked for a lily pad. The level designer gave me a launch pad.",
+      "我想要一片荷叶。关卡设计师给了我一个弹射台。"
+    ],
+    [
+      "Three minutes is plenty. My last duel lasted four seconds.",
+      "三分钟绰绰有余。我上回跟人交手，四秒就倒了。"
+    ],
+    [
+      "From down here I can see exactly where I should have let go of the grapple.",
+      "掉到下面一看，我倒是知道该在哪儿松开钩索了。"
+    ],
+    [
+      "The practice opponent keeps beating me. At least one of us is improving.",
+      "陪练又赢了我。看来我俩至少有一个在进步。"
+    ],
+    [
+      "I tested gravity on every platform. You're welcome.",
+      "每个平台的重力我都亲自测过了。不客气。"
+    ],
+    [
+      "One more rematch. That's what I said three rematches ago.",
+      "再来一局。三局前我也是这么说的。"
+    ]
+  ],
   "default": [
     [
       "Still clicking? Fair enough.",
@@ -245,7 +271,8 @@
     const save = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
     const translated = (pair) => pair[(window.siteI18n?.language || document.documentElement.lang).startsWith("zh") ? 1 : 0];
     const path = location.pathname.toLowerCase();
-    const page = path.includes("research") || /\/projects?(?:\/|\.html|$)|publication/.test(path) ? "research" :
+    const page = path.startsWith("/personal-projects/") ? "personal-projects" :
+      path.includes("research") || /\/projects?(?:\/|\.html|$)|publication/.test(path) ? "research" :
       path.includes("about") ? "about" : path.includes("gallery") ? "gallery" :
       path.includes("contact") ? "contact" : path.includes("interest") ? "interests" :
       path === "/" || /index|home/.test(path) ? "home" : "default";

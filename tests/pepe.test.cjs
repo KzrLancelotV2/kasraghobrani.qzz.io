@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/pepe.js'), 'utf8');
 // A small event/DOM fixture: no browser, network, or real localStorage is used.
-function mount({ page = 'index', storage = new Map(), blockedStorage = false, reducedMotion = true } = {}) {
+function mount({ page = 'index', pathname = `/${page}.html`, storage = new Map(), blockedStorage = false, reducedMotion = true } = {}) {
   const nodes = new Map(), timers = new Map();
   let now = 0, timerId = 0, observer;
   class Element extends EventTarget {
@@ -27,7 +27,7 @@ function mount({ page = 'index', storage = new Map(), blockedStorage = false, re
   const window = new EventTarget(); window.siteI18n = { language: 'en' }; window.matchMedia = () => ({ matches: reducedMotion });
   class Observer { constructor(fn) { observer = fn; } observe() {} }
   window.IntersectionObserver = Observer;
-  vm.runInNewContext(source, { window, document, location: { pathname: `/${page}.html` },
+  vm.runInNewContext(source, { window, document, location: { pathname },
     localStorage: { getItem: k => { if (blockedStorage) throw Error(); return storage.get(k); }, setItem: (k,v) => { if (blockedStorage) throw Error(); storage.set(k,v); } },
     Date: { now: () => now }, Math, IntersectionObserver: Observer,
     setTimeout: (fn, delay) => { timers.set(++timerId, { fn, at: now + delay }); return timerId; }, clearTimeout: id => timers.delete(id)
@@ -44,6 +44,25 @@ test('greets once on arrival and taps continue the non-repeating dialogue cycle'
   for (let i=0;i<5;i++) { p.get('pepe-chat').click(); lines.add(p.get('pepe-message').textContent); }
   assert.equal(lines.size,6);
   p.advance(60000); assert.equal(p.get('pepe-bubble').hidden,true);
+});
+
+test('Personal Projects opens with its own bilingual dialogue and cycles on tap', () => {
+  const pathname = '/personal-projects/';
+  const p = mount({ pathname });
+  const lines = new Set();
+  for (let i = 0; i < 6; i++) {
+    if (i) p.get('pepe-chat').click();
+    const en = p.get('pepe-message').textContent;
+    assert.equal(p.storage.get('pepe-last-dialogue-personal-projects'), en);
+    lines.add(en);
+    p.language('zh');
+    assert.match(p.get('pepe-message').textContent, /[一-龥]/);
+    p.language('en');
+    assert.equal(p.get('pepe-message').textContent, en);
+  }
+  assert.equal(lines.size, 6);
+  p.get('pepe-mute').click();
+  assert.equal(mount({ pathname, storage: p.storage }).get('pepe-bubble').hidden, true);
 });
 
 test('every page greets unless muted, including back/forward restores', () => {
