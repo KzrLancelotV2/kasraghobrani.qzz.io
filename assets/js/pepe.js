@@ -163,28 +163,28 @@
   ],
   "personal-projects": [
     [
-      "I asked for a lily pad. The level designer gave me a launch pad.",
-      "我想要一片荷叶。关卡设计师给了我一个弹射台。"
+      "We agreed on one round. Apparently that meant the first round I win.",
+      "说好只打一局。看来得等我赢的那局才算。"
     ],
     [
-      "Three minutes is plenty. My last duel lasted four seconds.",
-      "三分钟绰绰有余。我上回跟人交手，四秒就倒了。"
+      "My friend said he'd show me the controls. I know where respawn is now.",
+      "朋友说要教我操作。现在我倒是知道在哪儿复活了。"
     ],
     [
-      "From down here I can see exactly where I should have let go of the grapple.",
-      "掉到下面一看，我倒是知道该在哪儿松开钩索了。"
+      "Funny how it's a practice match only after you lose.",
+      "挺有意思，输了才想起来说这局是练习。"
     ],
     [
-      "The practice opponent keeps beating me. At least one of us is improving.",
-      "陪练又赢了我。看来我俩至少有一个在进步。"
+      "He spent all evening tuning the grapple. I spent all evening trying to land on that one roof.",
+      "他调了一晚上的钩索。我也试了一晚上，就想落到那个屋顶上。"
     ],
     [
-      "I tested gravity on every platform. You're welcome.",
-      "每个平台的重力我都亲自测过了。不客气。"
+      "I was promised a spot on the poster. There I am, just outside the frame.",
+      "说好海报上有我的。你看，就在画面外头。"
     ],
     [
-      "One more rematch. That's what I said three rematches ago.",
-      "再来一局。三局前我也是这么说的。"
+      "I liked our friendship better before the scoreboard.",
+      "还没看比分的时候，我俩关系挺好的。"
     ]
   ],
   "default": [
