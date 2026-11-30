@@ -17,9 +17,11 @@ test('legacy redirects preserve query and fragment, and index URLs normalize wit
  assert.deepEqual(run('/about/'),{redirect:undefined,cleaned:undefined});
 });
 test('clean routes contain content and all local links and assets resolve from their new locations',()=>{
- for(const route of ['/','/about/','/research/','/games/','/contact/']){
+ for(const route of ['/','/about/','/research/','/personal-projects/','/contact/']){
   const file=route+'index.html';const html=fs.readFileSync(path.join(root,file),'utf8');
   assert.match(html,/<main\b/);
+  const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.match(nav, /<a href="\/personal-projects\/"[^>]*>Personal Projects<\/a>/, file);
   assert.ok(html.includes('href="https://kasraghobrani.qzz.io'+route+'"'));
   for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
    const url=new URL(ref,'https://example.test'+file);
@@ -28,6 +30,7 @@ test('clean routes contain content and all local links and assets resolve from t
    assert.ok(fs.existsSync(dest),file+' -> '+ref);
   }
  }
+ assert.match(fs.readFileSync(path.join(root,'games/index.html'),'utf8'), /data-redirect="\/personal-projects\/"/);
  for(const name of ['about','research','contact']){
   assert.ok(fs.readFileSync(path.join(root,name+'.html'),'utf8').includes('data-redirect="/'+name+'/"'));
  }

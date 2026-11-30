@@ -6,7 +6,7 @@ main:
     url: /about/
   - title: "Research"
     url: /research/
-  - title: "Game Dev"
-    url: /games/
+  - title: "Personal Projects"
+    url: /personal-projects/
   - title: "Contact"
     url: /contact/

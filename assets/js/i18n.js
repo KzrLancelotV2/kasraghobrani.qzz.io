@@ -1,7 +1,7 @@
 (() => {
   const zh = {
-    "Game Dev": "游戏开发",
-    "Games I'm building.": "我正在做的游戏。",
+    "Personal Projects": "个人项目",
+    "Game development": "游戏开发",
     "View the Skyline Duel poster": "查看 Skyline Duel 海报",
     "Skyline Duel poster: two armored pilots face off above the Null Circuit arena": "Skyline Duel 海报：两名装甲战士在 Null Circuit 竞技场上空对决",
     "In development · Playable now": "开发中 · 现可试玩",

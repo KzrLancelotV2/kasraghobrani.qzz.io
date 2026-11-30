@@ -245,7 +245,7 @@
     const save = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
     const translated = (pair) => pair[(window.siteI18n?.language || document.documentElement.lang).startsWith("zh") ? 1 : 0];
     const path = location.pathname.toLowerCase();
-    const page = path.includes("research") || /project|publication/.test(path) ? "research" :
+    const page = path.includes("research") || /\/projects?(?:\/|\.html|$)|publication/.test(path) ? "research" :
       path.includes("about") ? "about" : path.includes("gallery") ? "gallery" :
       path.includes("contact") ? "contact" : path.includes("interest") ? "interests" :
       path === "/" || /index|home/.test(path) ? "home" : "default";
