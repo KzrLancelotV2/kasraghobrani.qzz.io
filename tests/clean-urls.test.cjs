@@ -17,7 +17,7 @@ test('legacy redirects preserve query and fragment, and index URLs normalize wit
  assert.deepEqual(run('/about/'),{redirect:undefined,cleaned:undefined});
 });
 test('clean routes contain content and all local links and assets resolve from their new locations',()=>{
- for(const route of ['/','/about/','/research/','/contact/']){
+ for(const route of ['/','/about/','/research/','/games/','/contact/']){
   const file=route+'index.html';const html=fs.readFileSync(path.join(root,file),'utf8');
   assert.match(html,/<main\b/);
   assert.ok(html.includes('href="https://kasraghobrani.qzz.io'+route+'"'));
