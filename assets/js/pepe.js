@@ -295,7 +295,6 @@
         <span id="pepe-hint"></span>
       </button>
       <button type="button" id="pepe-mute"></button>`;
-    document.body.append(container);
     const bubble = container.querySelector("#pepe-bubble");
     const message = container.querySelector("#pepe-message");
     const announcement = container.querySelector("#pepe-announcement");
@@ -303,6 +302,20 @@
     const hint = container.querySelector("#pepe-hint");
     const mute = container.querySelector("#pepe-mute");
     const dismiss = container.querySelector("#pepe-dismiss");
+    // Keep the greeting in the document flow on phones, including landscape.
+    const compact = window.matchMedia?.("(max-width: 760px), (max-width: 960px) and (max-height: 540px)");
+    const main = document.querySelector("body > main");
+    function placePepe() {
+      if (compact?.matches && main) {
+        container.dataset.inline = "true";
+        main.before(container);
+        clearTimeout(hideTimer);
+      } else {
+        delete container.dataset.inline;
+        document.body.append(container);
+        if (!bubble.hidden && message.textContent === announcement.textContent) scheduleClose();
+      }
+    }
     function labels() {
       container.setAttribute("aria-label", translated(["Pepe's corner", "Pepe 的角落"]));
       container.dataset.muted = String(muted);
@@ -324,6 +337,8 @@
     }
     function scheduleClose() {
       clearTimeout(hideTimer);
+      // Collapsing an inline greeting on a timer would move the page while reading.
+      if (container.dataset.inline) return;
       hideTimer = setTimeout(() => {
         if (bubble.matches(":hover") || bubble.contains(document.activeElement)) scheduleClose();
         else close();
@@ -413,7 +428,7 @@
         labels();
       }
     });
-    document.addEventListener("visibilitychange", () => { if (document.hidden) close(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && !container.dataset.inline) close(); });
     document.getElementById("photo-viewer")?.addEventListener("close", close);
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
@@ -425,7 +440,7 @@
           }
           currentContext = context;
           // Only after a visitor engages, at most one unsolicited remark per page.
-          if (interacted && !muted && !automaticReactionUsed && bubble.hidden &&
+          if (!container.dataset.inline && interacted && !muted && !automaticReactionUsed && bubble.hidden &&
               !document.hidden && !document.querySelector("dialog[open]") &&
               Date.now() - lastSpoke > 20000 && !seenContexts.has(context[0])) {
             seenContexts.add(context[0]);
@@ -439,6 +454,8 @@
         if (element) observer.observe(element);
       }
     }
+    placePepe();
+    compact?.addEventListener?.("change", placePepe);
     labels();
     // Greet on each page visit, including back/forward restores, without enabling scroll reactions.
     function greet() {

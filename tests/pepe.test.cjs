@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/pepe.js'), 'utf8');
 // A small event/DOM fixture: no browser, network, or real localStorage is used.
-function mount({ page = 'index', pathname = `/${page}.html`, storage = new Map(), blockedStorage = false, reducedMotion = true } = {}) {
+function mount({ page = 'index', pathname = `/${page}.html`, storage = new Map(), blockedStorage = false, reducedMotion = true, compact = false } = {}) {
   const nodes = new Map(), timers = new Map();
   let now = 0, timerId = 0, observer;
   class Element extends EventTarget {
@@ -24,7 +24,13 @@ function mount({ page = 'index', pathname = `/${page}.html`, storage = new Map()
   document.querySelector = selector => selector === 'dialog[open]' ? (document.modalOpen ? {} : null) : nodes.get(selector) || null;
   document.body = { append: e => nodes.set(e.id, e) };
   for (const selector of ['#ai-for-life-sciences', '#efficient-deep-learning', '#rumor-mitigation', '.experience-section']) { const e = new Element(); e.selector = selector; nodes.set(selector, e); }
-  const window = new EventTarget(); window.siteI18n = { language: 'en' }; window.matchMedia = () => ({ matches: reducedMotion });
+  const main = new Element();
+  main.before = e => { nodes.set(e.id, e); main.previousElementSibling = e; };
+  nodes.set('body > main', main);
+  const window = new EventTarget(); window.siteI18n = { language: 'en' };
+  const viewport = new EventTarget();
+  viewport.matches = compact;
+  window.matchMedia = query => query.includes('prefers-reduced-motion') ? { matches: reducedMotion } : viewport;
   class Observer { constructor(fn) { observer = fn; } observe() {} }
   window.IntersectionObserver = Observer;
   vm.runInNewContext(source, { window, document, location: { pathname },
@@ -33,6 +39,7 @@ function mount({ page = 'index', pathname = `/${page}.html`, storage = new Map()
     setTimeout: (fn, delay) => { timers.set(++timerId, { fn, at: now + delay }); return timerId; }, clearTimeout: id => timers.delete(id)
   });
   return { document, window, storage, get: id => nodes.get(id),
+    resize(small) { viewport.matches = small; viewport.dispatchEvent(new Event('change')); },
     advance(ms) { const end = now + ms; while (true) { const next = [...timers].filter(([,t]) => t.at <= end).sort((a,b) => a[1].at-b[1].at)[0]; if (!next) break; now = next[1].at; timers.delete(next[0]); next[1].fn(); } now = end; },
     enter(selector) { observer([{ target: nodes.get(selector), isIntersecting: true }]); },
     language(lang) { window.siteI18n.language = lang; window.dispatchEvent(new Event('languagechange')); }
@@ -44,6 +51,44 @@ test('greets once on arrival and taps continue the non-repeating dialogue cycle'
   for (let i=0;i<5;i++) { p.get('pepe-chat').click(); lines.add(p.get('pepe-message').textContent); }
   assert.equal(lines.size,6);
   p.advance(60000); assert.equal(p.get('pepe-bubble').hidden,true);
+});
+
+test('phone greetings stay in flow without timed layout shifts or new messages on scroll', () => {
+  const p = mount({page:'research', compact:true, reducedMotion:false});
+  const widget = p.get('pepe-container');
+  assert.equal(p.get('body > main').previousElementSibling, widget);
+  assert.equal(widget.dataset.inline, 'true');
+  p.advance(28);
+  assert.equal(p.get('pepe-message').textContent.length, 1);
+  p.advance(30000);
+  assert.equal(p.get('pepe-bubble').hidden, false);
+  p.get('pepe-chat').click();
+  p.get('pepe-dismiss').click();
+  p.advance(30000);
+  p.enter('.experience-section');
+  assert.equal(p.get('pepe-bubble').hidden, true);
+  p.get('pepe-chat').click();
+  p.advance(4000);
+  assert.match(p.get('pepe-message').textContent, /labs and people/);
+  p.get('pepe-mute').click();
+  const next = mount({page:'about', compact:true, storage:p.storage});
+  assert.equal(next.get('pepe-bubble').hidden, true);
+  next.language('zh');
+  next.get('pepe-chat').click();
+  assert.match(next.get('pepe-message').textContent, /[一-龥]/);
+});
+
+test('resizing switches the same Pepe between inline and floating without replaying the greeting', () => {
+  const p = mount();
+  const line = p.get('pepe-message').textContent;
+  p.resize(true);
+  p.advance(15000);
+  assert.equal(p.get('pepe-message').textContent, line);
+  p.resize(false);
+  assert.equal(p.get('pepe-container').dataset.inline, undefined);
+  assert.equal(p.get('pepe-message').textContent, line);
+  p.advance(12000);
+  assert.equal(p.get('pepe-bubble').hidden, true);
 });
 
 test('Personal Projects opens with its own bilingual dialogue and cycles on tap', () => {

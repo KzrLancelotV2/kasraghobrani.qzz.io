@@ -15,13 +15,6 @@
 #pepe-container.pepe-react #pepe-mascot { animation: pepeNod .45s ease-out; }
 body:has(dialog[open]) #pepe-container { visibility: hidden; }
 @keyframes pepeNod { 0%,100% { transform: rotate(0); } 45% { transform: rotate(-5deg) translateY(-3px); } }
-@media (max-width: 700px) {
-  #pepe-container { right: 10px; bottom: 10px; gap: 3px; }
-  #pepe-hint { font-size: 12px; padding: 7px 10px; }
-  #pepe-mute { min-height: 44px; margin-right: 0; }
-  #pepe-bubble { max-width: min(340px, calc(100vw - 24px)); padding-right: 44px; }
-  #pepe-dismiss { width: 40px; height: 40px; }
-}
 @media (prefers-reduced-motion: reduce) {
   #pepe-container #pepe-mascot { animation: none !important; transition: none; }
 }
@@ -29,3 +22,75 @@ body:has(dialog[open]) #pepe-container { visibility: hidden; }
 #pepe-bubble::after { content: ""; position: absolute; right: 22px; bottom: -8px; width: 14px; height: 14px; background: rgba(var(--palette-bubble-rgb), .92); border-right: 1px solid var(--palette-accent); border-bottom: 1px solid var(--palette-accent); transform: rotate(45deg); }
 #pepe-announcement { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes pepeFloat { 0%,100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-4px) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(0); } 75% { transform: translateY(-4px) rotate(1deg); } }
+
+/* A regular row below the navigation, so Pepe scrolls away with the page. */
+#pepe-container[data-inline] {
+  position: static;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: min(620px, calc(100% - 28px));
+  margin: 14px auto 0;
+}
+#pepe-container[data-inline] + main { margin-top: 14px; }
+#pepe-container[data-inline] #pepe-chat { order: -1; flex-direction: row; gap: 10px; min-height: 44px; }
+#pepe-container[data-inline] #pepe-mascot {
+  content: url("/images/pepe-favicon-original.svg");
+  width: 44px !important;
+  height: 44px;
+  animation: none;
+  filter: none;
+}
+:root[data-palette="red-gold"] #pepe-container[data-inline] #pepe-mascot { content: url("/images/pepe-favicon.svg"); }
+#pepe-container[data-inline][data-muted="true"] #pepe-mascot { filter: grayscale(.8); }
+#pepe-container[data-inline] #pepe-bubble:not([hidden]) + #pepe-chat #pepe-hint { display: none; }
+#pepe-container[data-inline] #pepe-bubble {
+  display: grid;
+  align-content: center;
+  align-items: start;
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  max-width: none;
+  margin: 0;
+  padding: 8px 36px 8px 12px;
+  border-color: rgba(var(--palette-accent-rgb), .5);
+  border-radius: 14px;
+  box-shadow: 0 0 12px rgba(var(--palette-accent-rgb), .1);
+}
+#pepe-container[data-inline] #pepe-bubble::after {
+  inset: calc(50% - 5px) auto auto -6px;
+  width: 9px;
+  height: 9px;
+  border-color: inherit;
+  transform: rotate(135deg);
+}
+#pepe-container[data-inline] #pepe-dismiss { top: 50%; right: 0; transform: translateY(-50%); width: 44px; height: 44px; }
+#pepe-container[data-inline] #pepe-mute { min-width: 44px; min-height: 44px; margin: 0 0 0 auto; padding: 0 4px; background: transparent; }
+/* Size the row to the full line before the first character is typed. */
+#pepe-container[data-inline] :is(#pepe-message, #pepe-announcement) {
+  grid-area: 1 / 1;
+  font: 15px/1.35 'Share Tech Mono', 'Microsoft YaHei', monospace;
+  overflow-wrap: anywhere;
+}
+#pepe-container[data-inline] #pepe-announcement {
+  position: static;
+  width: auto;
+  height: auto;
+  white-space: normal;
+  user-select: none;
+}
+
+/* Give the dialogue more line length on very narrow screens. */
+@media (max-width: 374px) {
+  #pepe-container[data-inline]:has(#pepe-chat[aria-expanded="true"]) {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    row-gap: 0;
+  }
+  #pepe-container[data-inline] #pepe-chat[aria-expanded="true"] { align-self: end; }
+  #pepe-container[data-inline] #pepe-bubble { grid-area: 1 / 2 / 3 / 3; width: auto; }
+  #pepe-container[data-inline] #pepe-bubble::after { top: max(16px, calc(50% - 27px)); }
+  #pepe-container[data-inline] #pepe-mute { align-self: start; }
+}
